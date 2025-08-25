@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Basics Quiz</title>
+  </head>
+
+  <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        padding: 20px;
+        background-color: #9e9a9a;
+      }
+      
+      h1 {
+        text-align: center;
+        font-size: 4rem;
+      }
+      
+      form {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      
+      div {
+        margin-bottom: 60px;
+        margin-top: 20px;
+      }
+      
+      .question{
+            font-weight: bold;
+      }
+      
+      input[type="radio"] {
+        margin-right: 10px;
+      }
+      
+      button {
+        padding: 10px 15px;
+        margin-right: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #347034;
+        color: white;
+        cursor: pointer;
+        opacity: 0.9;
+      }
+      
+      button[type="reset"] {
+        background-color: #d8302a;
+        opacity: 0.9;
+      }
+      
+      button:hover {
+        opacity: 1;
+      }
+  </style>
+  <body>
+    <h1>Web Basics Quiz</h1>
+    <form id="quizForm">
+      <div>
+        <label class="question">1. What does HTML stand for?</label>
+        <br><br>
+        <input type="radio" name="q1" value="0" /> Home Tool Markup Language <br />
+        <input type="radio" name="q1" value="0" /> Hyperlinks and Text Markup Language <br />
+        <input type="radio" name="q1" value="1" /> Hyper Text Markup Language <br />
+        <input type="radio" name="q1" value="1" /> HyperText Markup Language <br />
+      </div>
+
+      <div>
+        <label class="question">2. Choose the correct HTML element for the largest heading:</label>
+        <br><br>
+        <input type="radio" name="q2" value="1" /> h1 <br />
+        <input type="radio" name="q2" value="0" /> heading <br />
+        <input type="radio" name="q2" value="0" /> head <br />
+        <input type="radio" name="q2" value="0" /> h6 <br />
+      </div>
+
+      <div>
+        <label class="question">3. What is the correct HTML element for inserting a line break?</label>
+        <br><br>
+        <input type="radio" name="q3" value="1" /> br <br />
+        <input type="radio" name="q3" value="0" /> break <br />
+        <input type="radio" name="q3" value="0" /> lb <br />
+        <input type="radio" name="q3" value="0" /> \n <br />
+      </div>
+
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </form>
+
+    <script>
+      document.getElementById("quizForm").addEventListener("submit", function(e) {
+        e.preventDefault(); // prevent page refresh
+        
+        let totalQuestions = 3;
+        let score = 0;
+
+        // Loop through each question
+        for (let i = 1; i <= totalQuestions; i++) {
+          let options = document.getElementsByName("q" + i);
+          let answered = false;
+
+          for (let option of options) {
+            if (option.checked) {
+              answered = true;
+              score += parseInt(option.value);
+            }
+          }
+
+          if (!answered) {
+            alert("Oh oh! \nPlease answer all questions before submitting.");
+            return; // stop checking further
+          }
+        }
+
+        alert("Congratulations\nYour score is: " + score + "/" + totalQuestions);
+      });
+    </script>
+  </body>
+</html>
