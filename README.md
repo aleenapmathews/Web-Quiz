@@ -4,7 +4,7 @@ This is a simple HTML, CSS, and JavaScript quiz application that tests basic kno
 
 Features
 
-3 multiple-choice questions on web basics.
+3 multiple-choice questions on web basics..
 
 1 point awarded for each correct answer.
 
